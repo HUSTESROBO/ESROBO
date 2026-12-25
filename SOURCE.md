@@ -6,9 +6,9 @@
 
 ## 2026-12-25 三种腕部末端
 
-保留原始整机 URDF 和原清单不变。以平台提交 `a21821f3eef17ef66250ca1e4d47de1a44b7ff9c` 为基准，新增实验室 L20 G 版和夹爪 V5.1 两份整机描述。详见[模型入口](model/README.md)、[部件来源与姿态](model/end_effectors/README.md)和[新增文件清单](model/esrobo_waist_with_head/VARIANTS.json)。
+保留 L20Lite 原始整机 URDF 和原清单不变。以平台提交 `a21821f3eef17ef66250ca1e4d47de1a44b7ff9c` 为基准，新增实验室 L20 G 版和夹爪 V5.1 两份整机描述。详见[模型入口](model/README.md)、[部件来源与姿态](model/end_effectors/README.md)和[新增文件清单](model/esrobo_waist_with_head/VARIANTS.json)。
 
-左右腕从原网格拆分，G1/G2 来自实验室五孔双板设计。实验室 L20 采用与上游 L25 相同的网格和实验室拇指姿态。LinkerHand 资源保留 Apache-2.0 许可。V5.1 采用本项目平口转接件和独立构建的夹爪、法兰简化外形。完整厂商 STEP 由本地按需导入。未发布序列号、现场标定、原始厂商资料包或打印机工程。未改动网关、硬件驱动或独立托管的查看器。
+左右腕从原网格拆分，G1/G2 来自实验室五孔双板设计。实验室 L20 采用与上游 L25 相同的网格和实验室拇指姿态。LinkerHand 资源保留 Apache-2.0 许可。V5.1 采用本项目的平口转接件。夹爪显示网格来自 DM-Tac GM 张开总成，保留原有指端并以单独的标准法兰替换总成自带法兰。完整分辨率的模型可从本地 STEP 导入。原始厂商资料包、设备标定和打印机工程不在仓库内。
 
 ## 2026-10-26 移除遥操作副本并保留独立模型
 

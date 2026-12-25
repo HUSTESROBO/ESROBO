@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a private full-detail sibling of the public DM-Tac reference from local STEP files."""
+"""Import the DM-Tac GM assembly and the standard flange, either locally or for a display preview."""
 
 import xml.etree.ElementTree as ET
 from argparse import ArgumentParser
@@ -39,28 +39,53 @@ def mesh(shape, path, linear=0.04, angular=0.17):
     return trimesh.load_mesh(path, process=False)
 
 
-def convert(gm_file, flange_file):
+# The source hashes above fix the topology and shell numbering. This selection
+# keeps the housing, external links, screw heads, finger carriers and pads.
+# It omits the built-in flange (25) and hidden/minor internals. Selection was
+# checked by sampling 80 orthographic views of the full assembly.
+# fmt: off
+DISPLAY_SHELLS = (
+    0, 26, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46,
+    47, 48, 49, 50, 51, 53, 56, 62, 63, 64, 65, 67, 68, 69, 71, 74, 80, 81, 82, 83,
+)
+# fmt: on
+
+
+def display_mesh(shape):
+    # 0.1 mm coordinate grid. This derivative is strictly for viewing.
+    shape.vertices = np.round(shape.vertices, 1)
+    shape.merge_vertices()
+    shape.update_faces(shape.nondegenerate_faces() & shape.unique_faces())
+    shape.remove_unreferenced_vertices()
+    return shape
+
+
+def convert(gm_file, flange_file, display=False):
     gm = read_step(gm_file, GM_SHA)
     flange = read_step(flange_file, FLANGE_SHA)
     parts = []
+    tolerance = (0.16, 0.40) if display else (0.04, 0.17)
+    plate_tolerance = (0.12, 0.32) if display else (0.025, 0.11)
     with TemporaryDirectory() as directory:
         folder = Path(directory)
         shells = TopExp_Explorer(gm, TopAbs_SHELL)
         while shells.More():
-            parts.append(mesh(shells.Current(), folder / f"{len(parts)}.stl"))
+            parts.append(mesh(shells.Current(), folder / f"{len(parts)}.stl", *tolerance))
             shells.Next()
-        plate = mesh(flange, folder / "F.stl", 0.025, 0.11)
-    # GM contains a copy of the flange. Replace it once by the dedicated model.
+        plate = mesh(flange, folder / "F.stl", *plate_tolerance)
+    # Same envelope, slightly different ear chamfers. Use one standard flange.
     if len(parts) != 85 or not np.allclose(sorted(parts[25].extents), [18.2, 67, 93], atol=0.1):
         raise ValueError("Unexpected GM flange shell or topology")
-    parts.pop(25)
-    body = trimesh.util.concatenate(parts)
+    selected = DISPLAY_SHELLS if display else [i for i in range(len(parts)) if i != 25]
+    body = trimesh.util.concatenate([parts[i] for i in selected])
     body.vertices = body.vertices[:, [2, 0, 1]] * [-1, -1, 1] + [-0.75, 3.89265611257, 70.4766176011]
     plate.vertices = plate.vertices[:, [2, 0, 1]] * [-1, -1, 1] + [0, 0, 20]
     if not np.allclose(body.bounds, [[-26.9, -81.178, 25], [26.8, 81.178, 242.069]], atol=0.1):
         raise ValueError("Unexpected GM pose")
     if not np.allclose(plate.bounds, [[-33.5, -46.5, 16.5], [33.5, 46.5, 34.7]], atol=0.1):
         raise ValueError("Unexpected flange pose")
+    if display:
+        return display_mesh(body), display_mesh(plate)
     return body, plate
 
 
@@ -68,8 +93,17 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("gm", type=Path)
     parser.add_argument("flange", type=Path)
+    parser.add_argument(
+        "--display-out", type=Path, help="export lightweight display meshes to a new directory"
+    )
     args = parser.parse_args()
-    gm, flange = convert(args.gm, args.flange)
+    gm, flange = convert(args.gm, args.flange, display=args.display_out is not None)
+    if args.display_out is not None:
+        args.display_out.mkdir(parents=True, exist_ok=False)
+        for name, shape in (("gm_open.stl", gm), ("F.stl", flange)):
+            shape.export(args.display_out / name)
+            print(name, len(shape.faces), "triangles", shape.bounds.tolist())
+        return
     root = ET.parse(PACKAGE / "urdf/esrobo_dm_tac_v51.urdf")
     root.getroot().set("name", "esrobo_dm_tac_v51_local")
     out = PACKAGE / "meshes/local_dm_tac"

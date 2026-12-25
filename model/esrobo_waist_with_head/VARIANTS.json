@@ -3,7 +3,7 @@
   "baseline_manifest": "SOURCE.json",
   "linkerhand_source": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672/L25",
   "variants": {
-    "l10": {
+    "l20lite": {
       "urdf": "urdf/esrobo_waist_with_head.urdf",
       "description": "Unmodified L20Lite baseline"
     },
@@ -13,7 +13,7 @@
     },
     "dm_tac_v51": {
       "urdf": "urdf/esrobo_dm_tac_v51.urdf",
-      "description": "V5.1 A1/A2/C15 with simplified fixed open gripper and flange"
+      "description": "V5.1 A1/A2/C15 with a DM-Tac GM open display mesh and one separate standard flange"
     }
   },
   "files": [
@@ -39,13 +39,13 @@
     },
     {
       "path": "meshes/variants/dm_tac_v51/F.stl",
-      "bytes": 73884,
-      "sha256": "49ee972324a46fc5c523f7a40967beaab00e3ce87e374041ff996b69eaaab7e7"
+      "bytes": 226334,
+      "sha256": "b709f4f9d5a445627a7a1b7f795e630df2542e784910f84bee5f68a05b4ce4a8"
     },
     {
       "path": "meshes/variants/dm_tac_v51/gm_open.stl",
-      "bytes": 244284,
-      "sha256": "c5d2d18483a718ca677c927c7dd90b2314f20721460624230c98fb46c77c5550"
+      "bytes": 4222334,
+      "sha256": "4f1909cbf76aa102e3f4806875cb5d54cd1036c6a66e1297546f0d8612c701f8"
     },
     {
       "path": "meshes/variants/l20_g/G1_sensor.stl",
@@ -299,13 +299,13 @@
     },
     {
       "path": "urdf/esrobo_dm_tac_v51.urdf",
-      "bytes": 37185,
-      "sha256": "b51eb7f5ee7789fc411511604c87118f055e39db72331dbc753e22a44dacd366"
+      "bytes": 37331,
+      "sha256": "105ffa4516ed5febbef422e7a2e556c4d7af5ea75399a087c49677a56fed2306"
     },
     {
       "path": "urdf/esrobo_l20_g.urdf",
-      "bytes": 87478,
-      "sha256": "8d367d718318156147cf5e834aa95901d535190195ba5c0be6ddd66f5165b9c3"
+      "bytes": 87483,
+      "sha256": "3ea1e193f414b0160a32740ec2f22a0e809993c945c83d86dc501c5a3151ba52"
     },
     {
       "path": "urdf/lab_g20_left.urdf",

@@ -14,7 +14,7 @@ from scipy.spatial.transform import Rotation
 
 OUT = PACKAGE.parent / "previews"
 MODELS = {
-    "l10": "esrobo_waist_with_head",
+    "l20lite": "esrobo_waist_with_head",
     "l20_g": "esrobo_l20_g",
     "dm_tac_v51": "esrobo_dm_tac_v51",
 }
@@ -44,6 +44,10 @@ def wrist(robot, name, pose):
         shape.apply_transform(pose @ origin(visual))
         shape.apply_scale(1000)
         shape.merge_vertices()
+        # Keep the CAD-derived display meshes intact, especially the fingertip edges.
+        if path.endswith(("/gm_open.stl", "/F.stl")):
+            yield shape
+            continue
         budget = max(850, round(len(shape.faces) * 0.145))
         if len(shape.faces) > budget:
             vertices, faces = fast_simplification.simplify(

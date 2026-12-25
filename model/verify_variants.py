@@ -57,6 +57,24 @@ def bounds(path):
     return low + high
 
 
+@lru_cache(None)
+def check_gm_tips(path):
+    # Tool coordinates are in mm in the GM file. Above Z=210 only the pads
+    # and finger carriers remain. A body bounding box alone misses wrong tips.
+    tips = [[float("inf"), float("-inf"), float("inf")] for _ in SIDES]
+    for tri in iter_unpack("<12x9f2x", path.read_bytes()[84:]):
+        for i in (0, 3, 6):
+            x, y, z = tri[i : i + 3]
+            if z > 210:
+                tip = tips[int(y > 0)]
+                tip[0], tip[1], tip[2] = min(tip[0], x), max(tip[1], x), min(tip[2], abs(y))
+    for lo, hi, inner in tips:
+        check(
+            abs(hi - lo - 35.0) < 0.1 and abs(inner - 47.3544) < 0.06,
+            f"wrong GM pad or aperture: {path}",
+        )
+
+
 def canonical(element):
     return element.tag, element.attrib, [canonical(x) for x in element]
 
@@ -238,6 +256,7 @@ def inspect(package, variant, baseline=None):
             ):
                 b = bounds(mesh(link))
                 check(dist([b[2], b[5]], [zmin, zmax]) < 0.03, f"misplaced part: {link}")
+            check_gm_tips(mesh(gm))
             b = bounds(mesh(gm))
             check(
                 dist(b, [-26.9, -81.178, 25, 26.8, 81.178, 242.069]) < 0.2,
@@ -264,6 +283,16 @@ if __name__ == "__main__":
     )
     package = parser.parse_args().package.resolve()
     manifest = json.loads((package / "VARIANTS.json").read_text())
+    entries = {
+        "l20lite": "esrobo_waist_with_head",
+        "l20_g": "esrobo_l20_g",
+        "dm_tac_v51": "esrobo_dm_tac_v51",
+    }
+    check(
+        {k: v["urdf"] for k, v in manifest["variants"].items()}
+        == {k: f"urdf/{v}.urdf" for k, v in entries.items()},
+        "unexpected model entry points",
+    )
     for entry in manifest["files"]:
         path = (package / entry["path"]).resolve()
         check(path.is_relative_to(package), f"invalid manifest path: {path}")
@@ -272,8 +301,8 @@ if __name__ == "__main__":
             and sha256(path.read_bytes()).hexdigest() == entry["sha256"],
             f"content differs or LFS data missing: {path}",
         )
-    baseline = inspect(package, "esrobo_waist_with_head")
-    for variant in ("esrobo_l20_g", "esrobo_dm_tac_v51"):
+    baseline = inspect(package, entries["l20lite"])
+    for variant in (entries["l20_g"], entries["dm_tac_v51"]):
         inspect(package, variant, baseline)
     local = "esrobo_dm_tac_v51_local"
     if (package / "urdf" / (local + ".urdf")).exists():

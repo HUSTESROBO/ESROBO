@@ -6,7 +6,7 @@
 
 硬件与驱动 · 开发文档 · 机器人模型 · 通信协议
 
-[开发文档](document/README.md) · [设备驱动](src/README.md) · [通信接口](robot_link/README.md) · [应用项目](https://github.com/HUSTESROBO)
+[开发文档](document/README.md) · [设备驱动](src/README.md) · [三种末端模型](model/README.md) · [通信接口](robot_link/README.md) · [应用项目](https://github.com/HUSTESROBO)
 
 </div>
 
@@ -22,7 +22,7 @@ ESROBO 是一套集成移动底盘、双七轴机械臂和双五指灵巧手的�
 | --- | --- | --- |
 | 移动底盘 | Ranger Mini 3 | 底盘 ROS 2 接口、CAN 通信和底层 SDK |
 | 双臂 | 左右 NERO 七轴机械臂 | 关节控制、状态反馈、URDF 与运动约束 |
-| 双手 | LinkerHand L20Lite | 十主动通道控制、反馈及联动关节模型 |
+| 腕部末端 | [L20Lite、L20、DM-Tac GM 夹爪](model/README.md) | 三套整机 URDF、腕部转接件、同尺度对比图和可旋转的左腕模型 |
 | 腰部与头部 | 三轴腰部、RS485 头部舵机 | 关节驱动、设备命名和调试接口 |
 | RGB-D 视觉 | Orbbec 头部相机、RealSense 腕部相机 | 图像和深度采集、相机配置 |
 | 测距与力觉 | RoboSense 雷达、双六维力传感器 | 点云、力/力矩及设备状态 |
@@ -54,6 +54,8 @@ flowchart TB
 ### 文档与机器人模型
 
 [`document/`](document/README.md) 是平台开发文档入口，集中索引整机及厂家 PDF、硬件调试、通信和应用开发资料。
+
+[对比三种末端及装配关系](model/end_effectors/README.md)，可查左右手模型、G 版双板、夹爪 V5.1 转接盘和相机楔座。
 
 独立的机器人模型位于 [`model/`](model/README.md)，包含机械臂与灵巧手的连接关系、关节限位和 mimic 联动。关节命名与零位说明见 [整机 URDF 模型](HARDWARE_BRINGUP.md#整机-urdf-模型)。网络机械臂目标使用 URDF 弧度；物理电机方向和偏置在机器人端处理，手部控制单位与模型角度需按标定转换。
 

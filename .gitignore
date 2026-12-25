@@ -47,3 +47,7 @@ debug_cmd.txt
 
 # Keep test directories local at any depth; do not publish them.
 tests/
+
+# Per-workstation supplier geometry and optional local URDF.
+model/esrobo_waist_with_head/meshes/local_dm_tac/
+model/esrobo_waist_with_head/urdf/esrobo_dm_tac_v51_local.urdf

@@ -1,0 +1,474 @@
+{
+  "upstream": "https://github.com/linker-bot/linkerhand-urdf/tree/49f26021b0a91ff5c33150df22970c07bb548672",
+  "license": "Apache-2.0",
+  "license_blob": "913d369e971dfd3cb65a0c73bd5208d0f9091753",
+  "method": "Git blob IDs of exact bytes. XML tree compared after applying listed changes. Mesh profile sampled at z=0.4 mm for diameter 2.5 mm circles at (+/-16.5, +/-16.5) mm; absent loops do not establish physical incompatibility.",
+  "sides": {
+    "left": {
+      "lab": {
+        "name": "linkerhand_g20_left.urdf",
+        "root": "hand_base_link",
+        "tree_counts": {
+          "links": 22,
+          "joints": 21,
+          "mimic": 5
+        },
+        "root_joint_origins_mm": {
+          "thumb_cmc_roll": [
+            19.16,
+            -10.0,
+            43.6
+          ],
+          "index_mcp_roll": [
+            3.8,
+            -35.25,
+            148.1
+          ],
+          "middle_mcp_roll": [
+            3.8,
+            -11.75,
+            152.6
+          ],
+          "ring_mcp_roll": [
+            3.8,
+            11.75,
+            148.1
+          ],
+          "pinky_mcp_roll": [
+            3.8,
+            35.25,
+            143.6
+          ]
+        },
+        "total_mass_g_from_urdf": 210.76681,
+        "mimic_scales": {
+          "thumb_ip": 1.02,
+          "index_dip": 0.89,
+          "middle_dip": 0.89,
+          "ring_dip": 0.89,
+          "pinky_dip": 0.89
+        },
+        "git_blob": "d2685a06468d367c7bc5e9c1a59a623b6160bfff",
+        "base_bounds_mm": [
+          [
+            -31.971,
+            -52.38,
+            -0.0
+          ],
+          [
+            31.998,
+            52.48,
+            158.775
+          ]
+        ],
+        "detected_hole_centres_mm_at_z_0_4": [
+          [
+            -16.5,
+            -16.5
+          ],
+          [
+            -16.5,
+            16.5
+          ],
+          [
+            16.5,
+            -16.5
+          ],
+          [
+            16.5,
+            16.5
+          ]
+        ]
+      },
+      "official": {
+        "L20": {
+          "name": "linkerhand_l20_left",
+          "root": "hand_base_link",
+          "tree_counts": {
+            "links": 22,
+            "joints": 21,
+            "mimic": 5
+          },
+          "root_joint_origins_mm": {
+            "pinky_mcp_roll": [
+              -28.67054,
+              38.10194,
+              150.31271
+            ],
+            "ring_mcp_roll": [
+              -32.2943,
+              16.50194,
+              159.31144
+            ],
+            "middle_mcp_roll": [
+              -34.59913,
+              -5.09806,
+              163.80433
+            ],
+            "index_mcp_roll": [
+              -29.86529,
+              -26.69806,
+              159.31144
+            ],
+            "thumb_cmc_yaw": [
+              -0.91528,
+              -5.0818,
+              57.392
+            ]
+          },
+          "total_mass_g_from_urdf": 180.54375,
+          "mimic_scales": {
+            "pinky_dip": 0.8917,
+            "ring_dip": 0.8917,
+            "middle_dip": 0.8917,
+            "index_dip": 0.8917,
+            "thumb_ip": 1.1619
+          },
+          "git_blob": "cbc83ab69482c4bfe3767d7ac252e9e6d8f7d957",
+          "base_bounds_mm": [
+            [
+              -37.394,
+              -50.744,
+              -0.0
+            ],
+            [
+              32.0,
+              55.466,
+              168.929
+            ]
+          ],
+          "detected_hole_centres_mm_at_z_0_4": []
+        },
+        "L25": {
+          "name": "linkerhand_l25_left",
+          "root": "hand_base_link",
+          "tree_counts": {
+            "links": 22,
+            "joints": 21,
+            "mimic": 5
+          },
+          "root_joint_origins_mm": {
+            "thumb_cmc_roll": [
+              19.16,
+              -10.0,
+              43.6
+            ],
+            "index_mcp_roll": [
+              3.8,
+              -35.25,
+              148.1
+            ],
+            "middle_mcp_roll": [
+              3.8,
+              -11.75,
+              152.6
+            ],
+            "ring_mcp_roll": [
+              3.8,
+              11.75,
+              148.1
+            ],
+            "pinky_mcp_roll": [
+              3.8,
+              35.25,
+              143.6
+            ]
+          },
+          "total_mass_g_from_urdf": 210.76681,
+          "mimic_scales": {
+            "thumb_ip": 1.02,
+            "index_dip": 0.89,
+            "middle_dip": 0.89,
+            "ring_dip": 0.89,
+            "pinky_dip": 0.89
+          },
+          "git_blob": "c20b685a8c4c79c2deb9103decfdd199d473102d"
+        }
+      },
+      "urdf_changes_from_L25": [
+        {
+          "robot_name": [
+            "linkerhand_l25_left",
+            "linkerhand_g20_left.urdf"
+          ]
+        },
+        {
+          "joint": "thumb_cmc_roll",
+          "rpy_original": "0 0 0",
+          "rpy_lab": "-0.0669047936042155 0 0"
+        },
+        {
+          "joint": "thumb_cmc_yaw",
+          "rpy_original": "0.77165 0 0",
+          "rpy_lab": "0.771519235634338 -0.015949629057757 0.0163964520694657"
+        },
+        {
+          "joint": "thumb_cmc_pitch",
+          "rpy_original": "0 -1.0647 1.9199",
+          "rpy_lab": "4.44089209850063e-16 -1.03160184765982 1.9199"
+        }
+      ],
+      "mesh_matches": {
+        "L20": 0,
+        "L25": 22
+      },
+      "L25_same_path_same_blob": {
+        "hand_base_link.STL": "706606c4bedb09b20bb9ccaae2c229d7113aa81b",
+        "index_distal.STL": "281a53cba23a5693de221463576fd37677e42f8e",
+        "index_metacarpals.STL": "608b8607bc086e02e7002b81fe6cb725dc851d87",
+        "index_middle.STL": "9f00fc43e1a7c5a1dd73c57eed2f80aabc7fc3d3",
+        "index_proximal.STL": "4a4473da33b4832d8bc939fc773a9d45392155bc",
+        "middle_distal.STL": "37d51217f32658e344002bb8ff501439f03ba8f5",
+        "middle_metacarpals.STL": "96674b1f7adfda8a074a7dca77687d08dc602452",
+        "middle_middle.STL": "3b17190d7212ef5f6386c68136cc1055560c2386",
+        "middle_proximal.STL": "80b553d071f9a44911b83414a95004dbe827358a",
+        "pinky_distal.STL": "8e2e78265879920892e6f45410a05d5ffb1a2ec2",
+        "pinky_metacarpals.STL": "05a4d0361bdf043a92d014694e13e1be016e538f",
+        "pinky_middle.STL": "afab601028c613ac4465a30f71b3c10d283269fb",
+        "pinky_proximal.STL": "446789a0c3e8b7af59e2cc3c7c402a3b3e927e6a",
+        "ring_distal.STL": "6915e857444238061efb98ec584bc002404a3f5b",
+        "ring_metacarpals.STL": "f5029695340b769f8e1d38c256df9b1188ecb206",
+        "ring_middle.STL": "88b6ef5096cd89f52b4af42f4ee5fc52015822a5",
+        "ring_proximal.STL": "5a06a977edacf3c2b92083a7807c32f0fb231b8c",
+        "thumb_distal.STL": "dc10991b5897a158114344bef668fff40a6b0840",
+        "thumb_metacarpals.STL": "156e9b3c2a47d9b3ae2dd491907c10d02a6cc5a3",
+        "thumb_metacarpals_base1.STL": "16e105921a735acffb6dc1f00d53cc469b5cbb15",
+        "thumb_metacarpals_base2.STL": "cf5fced1945547cfd5730ce3a83be119f975ac6c",
+        "thumb_proximal.STL": "b657d19a69c41cc48834218410415edfa338337c"
+      }
+    },
+    "right": {
+      "lab": {
+        "name": "linkerhand_L25NS_right.urdf",
+        "root": "hand_base_link",
+        "tree_counts": {
+          "links": 22,
+          "joints": 21,
+          "mimic": 5
+        },
+        "root_joint_origins_mm": {
+          "thumb_cmc_roll": [
+            19.16,
+            10.0,
+            43.6
+          ],
+          "index_mcp_roll": [
+            3.8,
+            35.25,
+            148.1
+          ],
+          "middle_mcp_roll": [
+            3.8,
+            11.75,
+            152.6
+          ],
+          "ring_mcp_roll": [
+            3.8,
+            -11.75,
+            148.1
+          ],
+          "pinky_mcp_roll": [
+            3.8,
+            -35.25,
+            143.6
+          ]
+        },
+        "total_mass_g_from_urdf": 247.27689,
+        "mimic_scales": {
+          "thumb_ip": 1.03,
+          "index_dip": 0.89,
+          "middle_dip": 0.89,
+          "ring_dip": 0.89,
+          "pinky_dip": 0.89
+        },
+        "git_blob": "3e1028e2b6dc0288349d80e6d94b4ab2ece87ea9",
+        "base_bounds_mm": [
+          [
+            -31.985,
+            -52.491,
+            -0.0
+          ],
+          [
+            31.994,
+            52.379,
+            158.775
+          ]
+        ],
+        "detected_hole_centres_mm_at_z_0_4": [
+          [
+            -16.5,
+            -16.5
+          ],
+          [
+            -16.5,
+            16.5
+          ],
+          [
+            16.5,
+            -16.5
+          ],
+          [
+            16.5,
+            16.5
+          ]
+        ]
+      },
+      "official": {
+        "L20": {
+          "name": "linkerhand_l20_right",
+          "root": "base_link",
+          "tree_counts": {
+            "links": 22,
+            "joints": 21,
+            "mimic": 5
+          },
+          "root_joint_origins_mm": {
+            "pinky_mcp_roll": [
+              -28.576,
+              -38.102,
+              150.31
+            ],
+            "ring_mcp_roll": [
+              -32.199,
+              -16.502,
+              159.31
+            ],
+            "middle_mcp_roll": [
+              -34.5042,
+              5.09811,
+              163.80431
+            ],
+            "index_mcp_roll": [
+              -29.77036,
+              26.69811,
+              159.31142
+            ],
+            "thumb_cmc_yaw": [
+              3.9847,
+              5.0818,
+              57.392
+            ]
+          },
+          "total_mass_g_from_urdf": 204.25328,
+          "mimic_scales": {
+            "pinky_dip": 0.8917,
+            "ring_dip": 0.8917,
+            "middle_dip": 0.8917,
+            "index_dip": 0.8917,
+            "thumb_dip": 1.1619
+          },
+          "git_blob": "088e014173630f2cf2f705510d4327ef1df83033",
+          "base_bounds_mm": [
+            [
+              -37.394,
+              -55.466,
+              -0.0
+            ],
+            [
+              32.0,
+              50.744,
+              168.93
+            ]
+          ],
+          "detected_hole_centres_mm_at_z_0_4": []
+        },
+        "L25": {
+          "name": "linkerhand_l25_right",
+          "root": "hand_base_link",
+          "tree_counts": {
+            "links": 22,
+            "joints": 21,
+            "mimic": 5
+          },
+          "root_joint_origins_mm": {
+            "thumb_cmc_roll": [
+              19.16,
+              10.0,
+              43.6
+            ],
+            "index_mcp_roll": [
+              3.8,
+              35.25,
+              148.1
+            ],
+            "middle_mcp_roll": [
+              3.8,
+              11.75,
+              152.6
+            ],
+            "ring_mcp_roll": [
+              3.8,
+              -11.75,
+              148.1
+            ],
+            "pinky_mcp_roll": [
+              3.8,
+              -35.25,
+              143.6
+            ]
+          },
+          "total_mass_g_from_urdf": 247.27689,
+          "mimic_scales": {
+            "thumb_ip": 1.03,
+            "index_dip": 0.89,
+            "middle_dip": 0.89,
+            "ring_dip": 0.89,
+            "pinky_dip": 0.89
+          },
+          "git_blob": "dabf05c2dae243181ae741740e2f0caa4df11029"
+        }
+      },
+      "urdf_changes_from_L25": [
+        {
+          "robot_name": [
+            "linkerhand_l25_right",
+            "linkerhand_L25NS_right.urdf"
+          ]
+        },
+        {
+          "joint": "thumb_cmc_roll",
+          "rpy_original": "0 0 0",
+          "rpy_lab": "0.0669047936042155 0 0"
+        },
+        {
+          "joint": "thumb_cmc_yaw",
+          "rpy_original": "-0.77165 0 0",
+          "rpy_lab": "-0.771519235634338 -0.015949629057757 -0.0163964520694657"
+        },
+        {
+          "joint": "thumb_cmc_pitch",
+          "rpy_original": "0 -1.0647 -1.9199",
+          "rpy_lab": "-4.44089209850063e-16 -1.03160184765982 -1.9199"
+        }
+      ],
+      "mesh_matches": {
+        "L20": 0,
+        "L25": 22
+      },
+      "L25_same_path_same_blob": {
+        "hand_base_link.STL": "f27714557f764c9bc39af8b65bcf3244579a8f29",
+        "index_distal.STL": "b812c38375920da4b0df2e275de55d528b71ceb1",
+        "index_metacarpals.STL": "a319384e034a52bafa1956241022a33d68e68beb",
+        "index_middle.STL": "5ea8f9cc43b866aca50a86295a892bef79aa5fc6",
+        "index_proximal.STL": "923012e69d2813ebae0e10561e125fbfae931f8a",
+        "middle_distal.STL": "cd1ee86200776ce2d6086b903b9fbbb2dee6c0b2",
+        "middle_metacarpals.STL": "62a6b35843a36a0f8f95ec520904b02e5881d76c",
+        "middle_middle.STL": "3b9861b4778b041f21a2e203fc0bc28888222b17",
+        "middle_proximal.STL": "9febd39da6aeda5a9eabf2b2bd058400787a804e",
+        "pinky_distal.STL": "8f25349bfc38de2e18ee53b404a5c50a84a1a3f8",
+        "pinky_metacarpals.STL": "64b9b7bb5ae91ac3b35c6c98e6ff59f21c175146",
+        "pinky_middle.STL": "d1a62f687d27b5330b1ccb7c13762c13cd61ac42",
+        "pinky_proximal.STL": "d26bc4bc69b8118fd290dc9f68f09a7efca0598a",
+        "ring_distal.STL": "9b53ea599d5bd4ba96847a83f5f53fca58772195",
+        "ring_metacarpals.STL": "095a682233b853c211471c1dc6e211092c53a634",
+        "ring_middle.STL": "b25525e3ca0bb5919ccad667e3087ccb2925f301",
+        "ring_proximal.STL": "7b2a085f712abac139ea99b9bebee857f1c4c8fc",
+        "thumb_distal.STL": "2dbc10fd38460654419b195ec9ca18d26068d318",
+        "thumb_metacarpals.STL": "384fd60baaa639d4d1a4431bfd1bcdd141719a1e",
+        "thumb_metacarpals_base1.STL": "71269cb16bc7a960dd8701b23c6d20f336a0f078",
+        "thumb_metacarpals_base2.STL": "e1c07631ba0383314074ce4d7070735e0a3671af",
+        "thumb_proximal.STL": "d32cf2d9c49814d30b1c59b38e86eab3a88bed16"
+      }
+    }
+  }
+}

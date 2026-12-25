@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Build the two reference descriptions without editing the original L10 model."""
+
+import argparse
+import xml.etree.ElementTree as ET
+from math import cos, pi, sin
+from pathlib import Path
+
+PACKAGE = Path(__file__).resolve().parent / "esrobo_waist_with_head"
+URDF = PACKAGE / "urdf"
+URI = "package://esrobo_waist_with_head/meshes/variants/"
+ZERO = (0, 0, 0)
+TOOL_XYZ = (-0.000121516, -0.049999853, 0)
+TOOL_RPY = (pi / 2, -0.001636, -0.002430)
+BLUE, GREEN = "0.16 0.46 0.8 1", "0.06 0.65 0.54 1"
+ALLOY, DARK = "0.68 0.73 0.78 1", "0.22 0.27 0.34 1"
+
+
+def vector(values):
+    return " ".join(f"{x:.12g}" for x in values)
+
+
+def fixed(robot, parent, child, xyz=ZERO, rpy=ZERO):
+    joint = ET.SubElement(robot, "joint", name=child + "_joint", type="fixed")
+    ET.SubElement(joint, "parent", link=parent)
+    ET.SubElement(joint, "child", link=child)
+    ET.SubElement(joint, "origin", xyz=vector(xyz), rpy=vector(rpy))
+
+
+def geometry(link, filename, color, mm=False):
+    for role in ("visual", "collision"):
+        shape = ET.SubElement(link, role)
+        mesh = ET.SubElement(ET.SubElement(shape, "geometry"), "mesh", filename=URI + filename)
+        if mm:
+            mesh.set("scale", "0.001 0.001 0.001")
+        if role == "visual":
+            material = ET.SubElement(shape, "material", name=link.get("name") + "_finish")
+            ET.SubElement(material, "color", rgba=color)
+
+
+def remove_old_tool(robot, side):
+    sensor = side + "Sensor_link"
+    children = {sensor}
+    # Remove by ancestry, not by substring, to preserve arm/flange joints.
+    joints = robot.findall("joint")
+    while True:
+        more = {
+            j.find("child").get("link") for j in joints if j.find("parent").get("link") in children
+        } - children
+        if not more:
+            break
+        children.update(more)
+    if len(children) != 22 or side + "Hand_link" not in children:
+        raise ValueError(f"Unexpected baseline at {sensor}")
+    for node in list(robot):
+        if node.tag == "joint" and node.find("parent").get("link") in children:
+            robot.remove(node)
+        elif node.tag == "link" and node.get("name") in children:
+            if node.get("name") == sensor:
+                # The original inertia includes the removed sleeve and plate.
+                node[:] = []
+                geometry(node, f"wrist/{side}_sensor.stl", ALLOY)
+            else:
+                robot.remove(node)
+
+
+def lab_hand(robot, side):
+    prefix = side + "_l20_"
+    hand = ET.parse(URDF / f"lab_g20_{side}.urdf").getroot()
+    for elem in hand:
+        elem.set("name", prefix + elem.attrib["name"])
+        if elem.tag == "joint":
+            for tag, key in (("parent", "link"), ("child", "link"), ("mimic", "joint")):
+                ref = elem.find(tag)
+                if ref is not None:
+                    ref.set(key, prefix + ref.attrib[key])
+        robot.append(elem)
+    # G2 is flipped only to undo its STL printing orientation. The hand is not.
+    fixed(robot, side + "_g1", prefix + "hand_base_link", (0, 0, 0.023))
+
+
+def attach(robot, side, hand):
+    remove_old_tool(robot, side)
+    prefix = side + "_"
+    tool = prefix + "tool_face"
+    ET.SubElement(robot, "link", name=tool)
+    fixed(robot, side + "Sensor_link", tool, TOOL_XYZ, TOOL_RPY)
+
+    def mount(parent, name, mesh, color, xyz=ZERO, rpy=ZERO, mm=True):
+        link = ET.SubElement(robot, "link", name=prefix + name)
+        geometry(link, mesh, color, mm)
+        fixed(robot, prefix + parent, prefix + name, xyz, rpy)
+
+    xyz, rpy = ZERO, ZERO
+    if hand:
+        mount("tool_face", "g1", "l20_g/G1_sensor.stl", BLUE, rpy=(0, 0, -pi / 2))
+        mount("g1", "g2", "l20_g/G2_hand.stl", GREEN, (0, 0, 0.023), (pi, 0, 0))
+        lab_hand(robot, side)
+    else:
+        # The V5.1 meshes share the tool datum, unlike the print-oriented STLs.
+        for parent, name, mesh, color in (
+            ("tool_face", "a1", "A1", BLUE),
+            ("a1", "a2", "A2", GREEN),
+            ("a2", "flange", "F", ALLOY),
+            ("flange", "dm_gm", "gm_open", DARK),
+            ("tool_face", "c15", "C15", "0.95 0.55 0.12 1"),
+        ):
+            mount(parent, name, f"dm_tac_v51/{mesh}.stl", color)
+        # Original support point (92.5,0,-30) mm moves to (92.5,-10,-21).
+        theta = -pi / 12
+        c, s = cos(theta), sin(theta)
+        xyz = (0.0925 - c * 0.0925 + s * 0.030, -0.010, -0.021 + s * 0.0925 + c * 0.030)
+        rpy = (0, theta, 0)
+    mount("tool_face", "wrist_camera", f"wrist/{side}_camera.stl", DARK, xyz, rpy, False)
+
+
+def generate(name):
+    robot = ET.parse(URDF / "esrobo_waist_with_head.urdf").getroot()
+    robot.set("name", name)
+    for side in ("left", "right"):
+        attach(robot, side, name == "esrobo_l20_g")
+    ET.indent(robot)
+    header = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<!-- Generated by model/build_variants.py. Reference geometry only.\n"
+        "     Wrist inertia, contact, and control are not calibrated. -->\n"
+    )
+    if name == "esrobo_l20_g":
+        header += (
+            "<!-- Lab G20 hand descriptions based on LinkerHand L25 (Apache-2.0).\n"
+            "     Lab thumb CMC rotations, namespaced joints and package paths.\n"
+            "     See licenses/LinkerHand-Apache-2.0.txt. -->\n"
+        )
+    return (header + ET.tostring(robot, encoding="unicode") + "\n").encode()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare without writing files")
+    args = parser.parse_args()
+    for variant in ("esrobo_l20_g", "esrobo_dm_tac_v51"):
+        path = URDF / (variant + ".urdf")
+        result = generate(variant)
+        if args.check:
+            if path.read_bytes() != result:
+                raise SystemExit(f"Stale generated model: {path.name}")
+            print(f"Reproduced {path.name}")
+        else:
+            path.write_bytes(result)
+            print(f"Wrote {path.name}")

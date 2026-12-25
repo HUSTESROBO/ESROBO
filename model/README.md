@@ -1,35 +1,52 @@
-# ESROBO 机器人模型
+# ESROBO 整机模型
 
-本目录独立保存整机模型，不包含采集、重定向、IK 或遥操作控制程序。
+按腕部末端选择一份整机 URDF。三份共用底盘、腰部、头部与 NERO 双臂。原 L10 保持默认，选择其他文件不会切换驱动或控制参数。
 
-**[打开在线交互模型 →](https://hustesrobo-model-viewer.abloom-kite-0335.chatgpt.site)**：旋转视角、调节双臂／双手／腰部／头部，观察手指联动，导入和导出模型姿态。该网页使用约 9.2 MB 的轻量化显示网格，保留关节树、轴与限位，不连接真机，不用于碰撞判断；原始高精度模型仍以本目录为准。
+![三种左腕零位，同一比例，视角分别调整](end_effectors/comparison.png)
 
-- [URDF](esrobo_waist_with_head/urdf/esrobo_waist_with_head.urdf)：底盘、腰部、头部、NERO 双臂、力传感器安装件和 L20Lite 双手；关节与 mimic 定义保持来源版本。
-- [meshes](esrobo_waist_with_head/meshes/)：URDF 引用的全部 70 个视觉／碰撞网格，含 STL 和 DAE。
-- [SOURCE.json](esrobo_waist_with_head/SOURCE.json)：模型来源、固定版本、每个文件的大小和 SHA256。
+**旋转查看左腕**　[L10](previews/l10.stl) · [实验室 L20](previews/l20_g.stl) · [夹爪 V5.1](previews/dm_tac_v51.stl)
 
-URDF 从平台原快照原样复制，网格从本地 `SaluteYan/Dual-arm-teleoperation` 源码检出复制。61 个碰撞网格逐一匹配原先固定版本的清单；其余 9 个 DAE 为显示模型，已记录当前检出版本和哈希。模型包的 BSD 声明沿用上游 `package.xml`，未为第三方模型追加新的授权声明。
+预览从各整机的左腕零位导出，已减面并调整观察方向，仅用于外形对比。制造和碰撞检查请勿使用预览文件。
 
-## 获取与检查
+| 末端 | 整机 URDF | 单侧末端与腕部 | 整机独立关节 / 联动关节 |
+| --- | --- | --- | --- |
+| L10 · 原配置 | [esrobo_waist_with_head.urdf](esrobo_waist_with_head/urdf/esrobo_waist_with_head.urdf) | L20Lite 网格，原套筒，每手 10 个独立关节 | 39 / 20 |
+| L20 · 实验室 G 版 | [esrobo_l20_g.urdf](esrobo_waist_with_head/urdf/esrobo_l20_g.urdf) | G1 五孔板、G2 手端板，每手 16 个独立关节 | 51 / 10 |
+| 戴盟 DM-Tac · V5.1 | [esrobo_dm_tac_v51.urdf](esrobo_waist_with_head/urdf/esrobo_dm_tac_v51.urdf) | A1、A2、C15 和简化法兰、夹爪，固定张开 | 19 / 0 |
 
-网格合计约 370.8 MB，以 Git LFS 保存；普通 Git 对象只包含指针。克隆后执行：
+**选型提示**　L20 是实验室资料夹的名称。包内手模型叫 G20，44 个网格与厂商 L25 完全相同，拇指安装角沿用实验室版本。夹爪可从本地 GM 和法兰 STEP 生成详细外形。参阅[末端索引、型号核对与装配方向](end_effectors/README.md)。
+
+[在线交互查看器](https://hustesrobo-model-viewer.abloom-kite-0335.chatgpt.site)单独维护，展示原 L10。新增模型请使用上表中的 URDF。整机独立关节数按非固定、非 mimic 关节统计，不能直接当作控制通道数。
+
+## 获取和检查
+
+在仓库根目录执行，使用 Python 3.10 或更新版本。除三份轻量预览外，模型网格和 STEP 使用 Git LFS，只有小型指针文件时无法完整加载。
 
 ```bash
 git lfs install
 git lfs pull
 python3 model/verify_model.py
+python3 model/build_variants.py --check
+python3 model/verify_variants.py
+(cd model/end_effectors && sha256sum -c SHA256SUMS)
 ```
 
-校验器检查每个文件的实际内容、URDF 网格引用及关节连接，未下载 LFS 内容时明确报错。DAE 文件不引用额外纹理文件。
+- [SOURCE.json](esrobo_waist_with_head/SOURCE.json) 保留原版 URDF、70 个网格与来源记录。原模型来自平台快照，网格来自 SaluteYan/Dual-arm-teleoperation，61 个碰撞网格与其固定版本清单一致。
+- [VARIANTS.json](esrobo_waist_with_head/VARIANTS.json) 记录三种入口及新增资源的大小与哈希。检查覆盖腕部坐标、单位、左右手引用、手指联动、网格分割和关节树。省略 `--check` 时，生成器会重写两份派生整机 URDF。
+- 新版适合装配查阅和运动学研究。腕部惯量、碰撞包络、工具中心点和相机外参没有实机标定，原来的十通道手部控制不能直接套用。
+
+可选的[预览生成脚本](build_previews.py)使用 NumPy、SciPy、trimesh 5.2.6 和 fast-simplification 0.1.13。两款手部预览基于 [LinkerHand 网格](esrobo_waist_with_head/licenses/LinkerHand-Apache-2.0.txt)。
 
 ## ROS 2 资源包
 
-`esrobo_waist_with_head/` 是只安装资源的 ament 包。加载 ROS 2 Humble 环境后，在仓库根目录执行：
+`esrobo_waist_with_head/` 是只安装资源的 ament 包。加载 ROS 2 Humble 环境后，在仓库根目录执行以下命令。按需替换最后一行中的 URDF 文件名。
 
 ```bash
 colcon build --base-paths model --packages-select esrobo_waist_with_head
 source install/setup.bash
-ros2 pkg prefix esrobo_waist_with_head
+share="$(ros2 pkg prefix esrobo_waist_with_head)/share/esrobo_waist_with_head"
+python3 model/verify_variants.py "$share"
+ls "$share/urdf/esrobo_l20_g.urdf"
 ```
 
-这样可解析 URDF 中的 `package://esrobo_waist_with_head/meshes/...`。本次已在 ROS 2 Humble 下完成资源包构建，并验证安装后的包路径能解析全部 70 个网格；未运行机器人。应用应锁定模型与控制配置的匹配版本；机器人网关的配置合同仍需两端一致。
+网格通过 `package://esrobo_waist_with_head/meshes/...` 解析。选择整机模型时需保留整个资源包。单独下载 URDF 只能看到结构描述。
